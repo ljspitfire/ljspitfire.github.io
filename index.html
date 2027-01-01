@@ -913,8 +913,10 @@ for(const[x,top]of[[-7,1],[-10,3]])folk.push({a:avatar(false,{top,hcol:top,helme
 const frame=()=>{step();drawOthers();shine();R.render(S,cam)};
 const go=document.getElementById('go'),msgEl=document.getElementById('msg');
 go.onclick=async()=>{try{if(!navigator.xr)throw Error('no WebXR here');const s=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']});
- if(!ac)audio();await ac.resume();await R.xr.setSession(s);if(!SOLO&&!mic){mic=ac.createMediaStreamDestination().stream;navigator.mediaDevices?.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}).then(m=>{Object.keys(calls).forEach(hang);mic=m}).catch(()=>say('No mic: you can still listen'))}s.onend=()=>{R.setAnimationLoop(null);ac.suspend()};clock.getDelta();R.setAnimationLoop(frame)}
+ if(!ac)audio();ac.resume();s.addEventListener('selectstart',()=>ac.resume());s.addEventListener('squeezestart',()=>ac.resume());await R.xr.setSession(s);if(!SOLO&&!mic){mic=ac.createMediaStreamDestination().stream;navigator.mediaDevices?.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}).then(m=>{Object.keys(calls).forEach(hang);mic=m}).catch(()=>say('No mic: you can still listen'))}s.onend=()=>{R.setAnimationLoop(null);ac.suspend()};clock.getDelta();R.setAnimationLoop(frame)}
  catch(e){msgEl.textContent='VR didn’t start ('+e.message+'). Open this page in your headset’s browser.'}};
+/* enter VR on launch; in a normal browser this fails quietly and the button still works */
+{const m=msgEl.textContent;go.onclick().then(()=>{msgEl.textContent=m})}
 </script>
 </body>
 </html>
