@@ -1,1 +1,8 @@
-
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.ljspitfire.twa",
+    "sha256_cert_fingerprints": ["17:9E:CE:66:61:E1:09:28:35:CD:9C:25:6C:E5:E0:F8:DF:25:A5:74:DF:1B:A4:14:75:F3:B9:AB:08:D5:2F:E4"]
+  }
+}]
